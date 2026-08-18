@@ -1,0 +1,1081 @@
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+
+  --maroon: #651f2b;
+  --deep-maroon: #42131c;
+
+  --green: #193c2b;
+  --dark-green: #10291d;
+
+  --gold: #c59b4c;
+  --light-gold: #e1c77a;
+
+  --cream: #faf5e8;
+  --ivory: #fffdf7;
+
+  --text: #3d3028;
+
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body {
+  background: var(--cream);
+  color: var(--text);
+
+  font-family: "Montserrat", sans-serif;
+
+  overflow-x: hidden;
+}
+
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* =========================================
+   COVER
+========================================= */
+
+.cover {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  color: var(--light-gold);
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      rgba(122, 34, 45, .5),
+      transparent 45%
+    ),
+
+    linear-gradient(
+      135deg,
+      #42131c,
+      #651f2b,
+      #381018
+    );
+
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
+
+}
+
+
+.cover.hide {
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+}
+
+
+/* subtle kolam-like pattern */
+
+.cover-pattern {
+
+  position: absolute;
+
+  inset: 25px;
+
+  border: 1px solid rgba(225,199,122,.35);
+
+}
+
+
+.cover-pattern::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 15px;
+
+  border: 1px solid rgba(225,199,122,.15);
+
+}
+
+
+.cover-content {
+
+  position: relative;
+
+  z-index: 2;
+
+  padding: 30px;
+
+}
+
+
+.om-symbol {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 16px;
+
+  margin-bottom: 20px;
+
+  color: var(--light-gold);
+
+}
+
+
+.cover-small {
+
+  letter-spacing: 6px;
+
+  font-size: 25px;
+
+  margin-bottom: 20px;
+
+}
+
+
+.kolam-divider {
+
+  color: var(--gold);
+
+  margin: 15px 0 25px;
+
+}
+
+
+.cover h1 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: clamp(60px, 13vw, 110px);
+
+  line-height: .8;
+
+  font-weight: 400;
+
+}
+
+
+.cover h1 span {
+
+  display: block;
+
+  font-size: .45em;
+
+  margin: 20px 0;
+
+  color: var(--light-gold);
+
+}
+
+
+.cover-date {
+
+  margin-top: 30px;
+
+  letter-spacing: 7px;
+
+  font-size: 13px;
+
+}
+
+
+.open-button {
+
+  margin-top: 45px;
+
+  padding: 17px 30px;
+
+  color: var(--light-gold);
+
+  background: transparent;
+
+  border: 1px solid var(--gold);
+
+  cursor: pointer;
+
+  letter-spacing: 3px;
+
+  font-size: 11px;
+
+  transition: .3s;
+
+}
+
+
+.open-button:hover {
+
+  background: var(--gold);
+
+  color: var(--deep-maroon);
+
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.invitation {
+
+  opacity: 0;
+
+  transition: opacity 1.2s ease;
+
+}
+
+
+.invitation.visible {
+
+  opacity: 1;
+
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+
+    linear-gradient(
+      rgba(250,245,232,.9),
+      rgba(250,245,232,.95)
+    ),
+
+    url("images/texture.jpg");
+
+}
+
+
+.hero-content {
+
+  max-width: 700px;
+
+  padding: 40px 25px;
+
+}
+
+
+.eyebrow {
+
+  letter-spacing: 4px;
+
+  font-size: 10px;
+
+  color: var(--gold);
+
+  margin-bottom: 25px;
+
+  font-weight: 600;
+
+}
+
+
+.hero h2 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: clamp(55px, 11vw, 100px);
+
+  line-height: .85;
+
+  font-weight: 400;
+
+  color: var(--maroon);
+
+}
+
+
+.hero h2 em {
+
+  display: block;
+
+  color: var(--green);
+
+}
+
+
+.gold-divider {
+
+  color: var(--gold);
+
+  font-size: 22px;
+
+  margin: 30px 0;
+
+}
+
+
+.hero-names {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 28px;
+
+}
+
+
+.hero-date {
+
+  margin-top: 10px;
+
+  font-size: 12px;
+
+  letter-spacing: 3px;
+
+}
+
+
+.scroll-text {
+
+  margin-top: 80px;
+
+  font-size: 10px;
+
+  letter-spacing: 2px;
+
+  color: #8d8175;
+
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.section {
+
+  max-width: 1000px;
+
+  margin: auto;
+
+  padding: 110px 25px;
+
+  text-align: center;
+
+}
+
+
+.section h2 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: clamp(45px, 8vw, 75px);
+
+  font-weight: 400;
+
+  color: var(--maroon);
+
+  line-height: .95;
+
+}
+
+
+.body-text {
+
+  max-width: 600px;
+
+  margin: 35px auto 0;
+
+  line-height: 2;
+
+  font-size: 14px;
+
+  color: #66594f;
+
+}
+
+
+.lotus {
+
+  color: var(--gold);
+
+  font-size: 40px;
+
+  margin-top: 40px;
+
+}
+
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.countdown-section {
+
+  background: var(--green);
+
+  color: white;
+
+  padding: 100px 20px;
+
+  text-align: center;
+
+}
+
+
+.countdown-section h2 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: clamp(40px, 7vw, 65px);
+
+  font-weight: 400;
+
+}
+
+
+.countdown {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  margin-top: 60px;
+
+  gap: 15px;
+
+}
+
+
+.count-box {
+
+  min-width: 90px;
+
+}
+
+
+.count-box span {
+
+  display: block;
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: clamp(45px, 8vw, 70px);
+
+  color: var(--light-gold);
+
+}
+
+
+.count-box small {
+
+  font-size: 8px;
+
+  letter-spacing: 3px;
+
+  opacity: .8;
+
+}
+
+
+.colon {
+
+  color: var(--gold);
+
+  font-size: 30px;
+
+}
+
+
+@media(max-width:600px) {
+
+  .countdown {
+
+    gap: 5px;
+
+  }
+
+  .count-box {
+
+    min-width: 65px;
+
+  }
+
+  .colon {
+
+    font-size: 20px;
+
+  }
+
+}
+
+
+/* =========================================
+   EVENTS
+========================================= */
+
+.events {
+
+  max-width: 850px;
+
+}
+
+
+.event-card {
+
+  display: flex;
+
+  gap: 30px;
+
+  text-align: left;
+
+  padding: 40px 20px;
+
+  border-bottom: 1px solid rgba(101,31,43,.15);
+
+}
+
+
+.event-number {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 30px;
+
+  color: var(--gold);
+
+}
+
+
+.event-content {
+
+  flex: 1;
+
+}
+
+
+.event-label {
+
+  color: var(--gold);
+
+  letter-spacing: 3px;
+
+  font-size: 9px;
+
+}
+
+
+.event-card h3 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 42px;
+
+  color: var(--maroon);
+
+  font-weight: 500;
+
+  margin: 10px 0;
+
+}
+
+
+.event-card h3 span {
+
+  color: var(--gold);
+
+}
+
+
+.event-date {
+
+  font-weight: 600;
+
+  margin-top: 10px;
+
+}
+
+
+.event-location {
+
+  margin-top: 15px;
+
+  color: #76685d;
+
+  font-size: 13px;
+
+}
+
+
+.event-card.featured {
+
+  background: var(--maroon);
+
+  color: white;
+
+  padding: 50px 30px;
+
+}
+
+
+.event-card.featured h3 {
+
+  color: var(--light-gold);
+
+}
+
+
+.event-card.featured .event-location {
+
+  color: #eadfce;
+
+}
+
+
+/* =========================================
+   PHOTO
+========================================= */
+
+.photo-section {
+
+  background: var(--green);
+
+  padding: 100px 25px;
+
+}
+
+
+.photo-frame {
+
+  max-width: 700px;
+
+  margin: auto;
+
+  padding: 10px;
+
+  border: 1px solid var(--gold);
+
+}
+
+
+.photo-frame img {
+
+  width: 100%;
+
+  max-height: 750px;
+
+  object-fit: cover;
+
+}
+
+
+.photo-caption {
+
+  text-align: center;
+
+  color: var(--light-gold);
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 25px;
+
+  margin-top: 25px;
+
+}
+
+
+/* =========================================
+   VENUE
+========================================= */
+
+.venue-card {
+
+  margin-top: 50px;
+
+  padding: 60px 30px;
+
+  background: white;
+
+  border-top: 4px solid var(--gold);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.06);
+
+}
+
+
+.venue-icon {
+
+  color: var(--gold);
+
+  font-size: 30px;
+
+}
+
+
+.venue-card h3 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 40px;
+
+  color: var(--maroon);
+
+  margin: 20px 0;
+
+}
+
+
+.venue-card p {
+
+  line-height: 1.8;
+
+  color: #6b6057;
+
+}
+
+
+.map-button {
+
+  display: inline-block;
+
+  margin-top: 30px;
+
+  padding: 14px 25px;
+
+  background: var(--green);
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 10px;
+
+  letter-spacing: 2px;
+
+}
+
+
+/* =========================================
+   NOTES
+========================================= */
+
+.notes {
+
+  background: #eee3cf;
+
+  padding: 100px 20px;
+
+  text-align: center;
+
+}
+
+
+.section-inner {
+
+  max-width: 900px;
+
+  margin: auto;
+
+}
+
+
+.notes h2 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 55px;
+
+  font-weight: 400;
+
+  color: var(--maroon);
+
+}
+
+
+.notes-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 30px;
+
+  margin-top: 60px;
+
+}
+
+
+.note {
+
+  background: var(--cream);
+
+  padding: 45px 25px;
+
+}
+
+
+.note-icon {
+
+  font-size: 28px;
+
+  margin-bottom: 20px;
+
+}
+
+
+.note h3 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 30px;
+
+  color: var(--maroon);
+
+}
+
+
+.note p {
+
+  margin-top: 15px;
+
+  line-height: 1.8;
+
+  font-size: 13px;
+
+}
+
+
+@media(max-width:600px) {
+
+  .notes-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}
+
+
+/* =========================================
+   GALLERY
+========================================= */
+
+.gallery-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 12px;
+
+  margin-top: 50px;
+
+}
+
+
+.gallery-grid img {
+
+  height: 400px;
+
+  width: 100%;
+
+  object-fit: cover;
+
+}
+
+
+.gallery-grid img:nth-child(2) {
+
+  transform: translateY(40px);
+
+}
+
+
+@media(max-width:600px) {
+
+  .gallery-grid {
+
+    grid-template-columns: 1fr 1fr;
+
+  }
+
+  .gallery-grid img {
+
+    height: 250px;
+
+  }
+
+}
+
+
+/* =========================================
+   CLOSING
+========================================= */
+
+.closing {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+
+    linear-gradient(
+      rgba(66,19,28,.93),
+      rgba(66,19,28,.97)
+    ),
+
+    url("images/texture.jpg");
+
+  color: white;
+
+}
+
+
+.closing-content {
+
+  padding: 40px;
+
+}
+
+
+.closing h2 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: clamp(55px, 10vw, 90px);
+
+  line-height: .85;
+
+  font-weight: 400;
+
+  color: var(--light-gold);
+
+}
+
+
+.closing h3 {
+
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: 35px;
+
+  margin-top: 20px;
+
+  color: white;
+
+}
+
+
+.closing p:last-child {
+
+  margin-top: 10px;
+
+  letter-spacing: 4px;
+
+  font-size: 11px;
+
+}
+
+.cover.hide .cover-content {
+
+  animation:
+    invitationOpen 1s ease forwards;
+
+}
+
+
+@keyframes invitationOpen {
+
+  0% {
+
+    opacity: 1;
+    transform: scale(1);
+
+  }
+
+  100% {
+
+    opacity: 0;
+    transform: scale(1.08);
+
+  }
+
+}
+
+.section,
+.event-card,
+.photo-section,
+.venue-card,
+.note,
+.gallery-grid img {
+
+  opacity: 0;
+
+  transform: translateY(35px);
+
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+
+}
+
+
+.reveal {
+
+  opacity: 1;
+
+  transform: translateY(0);
+
+}
